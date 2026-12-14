@@ -5,7 +5,7 @@
 *&---------------------------------------------------------------------*
 REPORT zprovera_lab_hello.
 
-WRITE: / 'Hello ABAP!,Test',
+WRITE: / 'Hello ABAP!,Test...',
        / 'GitHub and SAP integration test.',
        / 'System:', sy-sysid,
        / 'ABAP Release:', sy-saprl.
