@@ -51,6 +51,9 @@ CLASS ltc_calculator DEFINITION FINAL
     METHODS multiply_max_value_by_minus_1 FOR TESTING.
     METHODS divide_min_positive_by_one FOR TESTING RAISING cx_static_check.
     METHODS multiply_beyond_max_overflows FOR TESTING.
+    METHODS add_beyond_max_overflows FOR TESTING.
+    METHODS subtract_beyond_min_overflows FOR TESTING.
+    METHODS divide_beyond_max_overflows FOR TESTING RAISING cx_static_check.
 ENDCLASS.
 
 
@@ -193,6 +196,36 @@ CLASS ltc_calculator IMPLEMENTATION.
   METHOD divide_min_positive_by_one.
     assert_result( actual   = cut->divide( dividend = min_positive divisor = 1 )
                    expected = min_positive ).
+  ENDMETHOD.
+
+
+  METHOD add_beyond_max_overflows.
+    TRY.
+        cut->add( left_operand = max_value right_operand = max_value ).
+        cl_abap_unit_assert=>fail( msg = 'CX_SY_ARITHMETIC_OVERFLOW expected' ).
+      CATCH cx_sy_arithmetic_overflow.
+        RETURN.
+    ENDTRY.
+  ENDMETHOD.
+
+
+  METHOD subtract_beyond_min_overflows.
+    TRY.
+        cut->subtract( left_operand = 0 - max_value right_operand = max_value ).
+        cl_abap_unit_assert=>fail( msg = 'CX_SY_ARITHMETIC_OVERFLOW expected' ).
+      CATCH cx_sy_arithmetic_overflow.
+        RETURN.
+    ENDTRY.
+  ENDMETHOD.
+
+
+  METHOD divide_beyond_max_overflows.
+    TRY.
+        cut->divide( dividend = max_value divisor = '0.1' ).
+        cl_abap_unit_assert=>fail( msg = 'CX_SY_ARITHMETIC_OVERFLOW expected' ).
+      CATCH cx_sy_arithmetic_overflow.
+        RETURN.
+    ENDTRY.
   ENDMETHOD.
 
 

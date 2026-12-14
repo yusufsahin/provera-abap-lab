@@ -14,21 +14,27 @@ CLASS zcl_provera_calculator DEFINITION
         left_operand  TYPE ty_number
         right_operand TYPE ty_number
       RETURNING
-        VALUE(result) TYPE ty_number.
+        VALUE(result) TYPE ty_number
+      RAISING
+        cx_sy_arithmetic_overflow.
 
     METHODS subtract
       IMPORTING
         left_operand  TYPE ty_number
         right_operand TYPE ty_number
       RETURNING
-        VALUE(result) TYPE ty_number.
+        VALUE(result) TYPE ty_number
+      RAISING
+        cx_sy_arithmetic_overflow.
 
     METHODS multiply
       IMPORTING
         left_operand  TYPE ty_number
         right_operand TYPE ty_number
       RETURNING
-        VALUE(result) TYPE ty_number.
+        VALUE(result) TYPE ty_number
+      RAISING
+        cx_sy_arithmetic_overflow.
 
     "! @raising zcx_provera_division_by_zero | Divisor is zero
     METHODS divide
@@ -38,7 +44,8 @@ CLASS zcl_provera_calculator DEFINITION
       RETURNING
         VALUE(result) TYPE ty_number
       RAISING
-        zcx_provera_division_by_zero.
+        zcx_provera_division_by_zero
+        cx_sy_arithmetic_overflow.
 
   PROTECTED SECTION.
   PRIVATE SECTION.
